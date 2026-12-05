@@ -502,8 +502,30 @@ var _hmt = _hmt || [];
   s.parentNode.insertBefore(hm, s);
 })();
 </script>
+<style id="loading-tip-style">
+  #loading-tip{
+    position:fixed; inset:0; z-index:9998;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px;
+    background:linear-gradient(160deg,#14132a 0%,#2a2150 55%,#0d0b1d 100%);
+    transition:opacity .6s ease;
+  }
+  #loading-tip.hide{ opacity:0; pointer-events:none; }
+  #loading-tip .lt-spin{
+    width:38px; height:38px; border-radius:50%;
+    border:3px solid rgba(242,208,135,.18); border-top-color:#f2d087;
+    animation:ltSpin .9s linear infinite;
+  }
+  @keyframes ltSpin{ to{ transform:rotate(360deg); } }
+  #loading-tip .lt-text{
+    font-size:15px; letter-spacing:1px; color:rgba(245,239,226,.72); text-align:center; padding:0 24px;
+  }
+</style>
 </head>
 <body>
+  <div id="loading-tip">
+    <div class="lt-spin"></div>
+    <div class="lt-text">页面较大，第一次打开请耐心等待片刻</div>
+  </div>
   <canvas id="stars"></canvas>
 
   <div class="container">
@@ -534,7 +556,7 @@ var _hmt = _hmt || [];
         <div class="memories-intro" id="memoriesIntro"></div>
         <div class="memories" id="memories"></div>
         <div class="letter-epilogue">
-          <p>最后的最后，其实我还有很多话想和你说，但我们这辈子，应该不会再沟通了，就这样子吧，就算结局是这样子，我也从来没有后悔和你在一起过。</p>
+          <p>最后的最后，其实我还有很多话想和你说，还有很多照片也没有放进来，但我们这辈子，应该不会再沟通了，所以有这么多内容也感觉可以了，就这样子吧，就算结局是这样子，我也从来没有后悔和你在一起过。</p>
         </div>
         <div class="letter-sign">—— <span id="signature"></span></div>
       </div>
@@ -1228,6 +1250,9 @@ var _hmt = _hmt || [];
 
   makeBtn();
   hook();
+
+  var _lt = document.getElementById("loading-tip");
+  if (_lt) { _lt.classList.add("hide"); }
 })();
 </script>
 </body>
