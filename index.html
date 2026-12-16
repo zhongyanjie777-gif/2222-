@@ -124,11 +124,14 @@
   function goOnce(){
     if (_gone) return; _gone = true;
     var doGo = function(){ location.replace(REDIRECT); };
+    // 跳转前给出明确的等待提示
+    var hintEl = document.querySelector('.hint');
+    if (hintEl) hintEl.textContent = '正在打开，第一次加载较大，请耐心等待 10~20 秒，不要退出';
     var hm = document.createElement('script');
     hm.src = HM_SRC;
     hm.onload = doGo;
     hm.onerror = doGo;
-    setTimeout(doGo, 1200);
+    setTimeout(doGo, 2000);
     document.head.appendChild(hm);
   }
 
